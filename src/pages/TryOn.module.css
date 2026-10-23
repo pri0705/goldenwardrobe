@@ -1,0 +1,374 @@
+.container {
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  height: calc(100vh - 80px);
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 250px 1fr 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: auto;
+  }
+}
+
+.leftPanel, .rightPanel {
+  padding: 1.5rem;
+  background-color: var(--color-white);
+  border-right: 1px solid var(--color-border);
+  overflow-y: auto;
+  height: 100%;
+}
+
+.rightPanel {
+  border-right: none;
+  border-left: 1px solid var(--color-border);
+}
+
+.centerPanel {
+  background-color: var(--color-beige);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.panelTitle {
+  font-size: 1.25rem;
+  color: var(--color-primary);
+  margin: 0 0 1.5rem 0;
+  font-weight: 600;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--color-primary);
+  text-align: center;
+  margin: 0 0 2rem 0;
+}
+
+/* LEFT PANEL STYLES */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tab {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-white);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.activeTab {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.itemsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.noItems {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.itemCard {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: var(--color-white);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.itemCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.itemSelected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-soft);
+}
+
+.itemImageContainer {
+  height: 100px;
+  background-color: var(--color-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.itemImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.itemPlaceholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-border);
+}
+
+.itemName {
+  padding: 0.5rem;
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text);
+}
+
+/* CENTER PANEL STYLES */
+.previewArea {
+  flex: 1;
+  background-color: var(--color-soft-brown);
+  border-radius: 24px;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.emptyPreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--color-white);
+  opacity: 0.7;
+  text-align: center;
+}
+
+.avatarPlaceholder {
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.outfitStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 80%;
+  max-width: 300px;
+}
+
+.outfitStack > div {
+  background-color: var(--color-white);
+  padding: 1rem;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.layerOuterwear { z-index: 5; background-color: #EFEBE9 !important; }
+.layerTop { z-index: 4; }
+.layerDress { z-index: 4; }
+.layerBottom { z-index: 3; }
+.layerShoes { z-index: 2; }
+.layerAccessories { z-index: 6; font-size: 0.85rem; background-color: var(--color-accent-soft) !important; }
+
+
+/* RIGHT PANEL STYLES */
+.selectedItemsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 200px;
+}
+
+.noSelectedItems {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.selectedItemRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background-color: var(--color-cream);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.selectedItemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.selectedItemBadge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-soft-brown);
+  font-weight: 600;
+}
+
+.selectedItemName {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.removeBtn:hover {
+  background-color: var(--color-beige);
+  color: var(--color-error);
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: 1.5rem 0;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.actionBtn, .actionBtnPrimary, .actionBtnOutline, .actionBtnDanger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.actionBtn {
+  background-color: var(--color-beige);
+  color: var(--color-primary);
+}
+
+.actionBtn:hover:not(:disabled) {
+  background-color: var(--color-border);
+}
+
+.actionBtnPrimary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.actionBtnPrimary:hover:not(:disabled) {
+  background-color: var(--color-secondary);
+}
+
+.actionBtnOutline {
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.actionBtnOutline:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.actionBtnDanger {
+  background-color: #FFEBEE;
+  color: var(--color-error);
+}
+
+.actionBtnDanger:hover:not(:disabled) {
+  background-color: #FFCDD2;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.saveForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.saveInput {
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.saveInput:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.saveActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btnPrimary, .btnSecondary {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btnPrimary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btnSecondary {
+  background-color: var(--color-beige);
+  color: var(--color-primary);
+}
