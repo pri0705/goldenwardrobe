@@ -2,31 +2,32 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
-  TrendingUp, Sun, GraduationCap, PartyPopper, Heart, Crown, Minus, Zap,
-  Shirt, Sparkles
+  Sun, GraduationCap, Briefcase, Heart, PartyPopper, Crown, Plane, Sunset,
+  Shirt, Sparkles, Minus
 } from 'lucide-react';
+import type { Occasion, Season } from '../types';
 import styles from './Discover.module.css';
 
-const occasions = [
-  { id: 'trending', name: 'Trending', icon: TrendingUp, count: 24 },
+const occasions: Array<{ id: Occasion; name: string; icon: typeof Sun; count: number }> = [
   { id: 'casual', name: 'Casual', icon: Sun, count: 18 },
   { id: 'college', name: 'College', icon: GraduationCap, count: 15 },
-  { id: 'party', name: 'Party', icon: PartyPopper, count: 12 },
+  { id: 'work', name: 'Work', icon: Briefcase, count: 14 },
   { id: 'date-night', name: 'Date Night', icon: Heart, count: 8 },
+  { id: 'party', name: 'Party', icon: PartyPopper, count: 12 },
   { id: 'traditional', name: 'Traditional', icon: Crown, count: 10 },
-  { id: 'minimal', name: 'Minimal', icon: Minus, count: 14 },
-  { id: 'street-style', name: 'Street Style', icon: Zap, count: 21 },
+  { id: 'travel', name: 'Travel', icon: Plane, count: 21 },
+  { id: 'evening', name: 'Evening', icon: Sunset, count: 24 },
 ];
 
-const curatedOutfits = [
-  { id: 1, name: 'Weekend Brunch', occasion: 'casual', season: 'Spring' },
-  { id: 2, name: 'Office Chic', occasion: 'minimal', season: 'All' },
-  { id: 3, name: 'Campus Cool', occasion: 'college', season: 'Fall' },
-  { id: 4, name: 'Night Out', occasion: 'party', season: 'Summer' },
-  { id: 5, name: 'Boho Vibes', occasion: 'trending', season: 'Summer' },
-  { id: 6, name: 'Classic Minimal', occasion: 'minimal', season: 'Winter' },
-  { id: 7, name: 'Party Ready', occasion: 'party', season: 'All' },
-  { id: 8, name: 'Travel Light', occasion: 'casual', season: 'Summer' },
+const curatedOutfits: Array<{ id: number; name: string; occasion: Occasion; season: Season }> = [
+  { id: 1, name: 'Weekend Brunch', occasion: 'casual', season: 'summer' },
+  { id: 2, name: 'Office Chic', occasion: 'work', season: 'all' },
+  { id: 3, name: 'Campus Cool', occasion: 'college', season: 'monsoon' },
+  { id: 4, name: 'Night Out', occasion: 'party', season: 'summer' },
+  { id: 5, name: 'Candlelight Dinner', occasion: 'date-night', season: 'all' },
+  { id: 6, name: 'Festive Grace', occasion: 'traditional', season: 'winter' },
+  { id: 7, name: 'Sunset Stroll', occasion: 'evening', season: 'summer' },
+  { id: 8, name: 'Travel Light', occasion: 'travel', season: 'all' },
 ];
 
 const containerVariants = {
@@ -43,7 +44,7 @@ const itemVariants = {
 };
 
 export default function Discover() {
-  const [activeFilter, setActiveFilter] = useState<string | null>(null);
+  const [activeFilter, setActiveFilter] = useState<Occasion | null>(null);
 
   const filteredOutfits = activeFilter
     ? curatedOutfits.filter(o => o.occasion === activeFilter)

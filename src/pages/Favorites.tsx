@@ -30,12 +30,12 @@ export default function Favorites() {
 
   const handleUnfavoriteOutfit = (id: string) => {
     toggleFavoriteOutfit(id);
-    showToast('Removed from favorites', 'info');
+    showToast('info', 'Removed from favorites');
   };
 
   const handleUnfavoriteItem = (id: string) => {
     toggleFavoriteItem(id);
-    showToast('Removed from favorites', 'info');
+    showToast('info', 'Removed from favorites');
   };
 
   return (
@@ -97,7 +97,7 @@ export default function Favorites() {
                     </div>
                     <div className={styles.info}>
                       <h3 className={styles.name}>{outfit.name}</h3>
-                      <p className={styles.meta}>{outfit.itemIds.length} items • {new Date(outfit.createdAt).toLocaleDateString()}</p>
+                      <p className={styles.meta}>{outfit.items.length} items • {new Date(outfit.createdAt).toLocaleDateString()}</p>
                     </div>
                   </motion.div>
                 ))}

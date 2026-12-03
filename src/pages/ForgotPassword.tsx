@@ -13,7 +13,7 @@ export default function ForgotPassword() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !/\S+@\S+\.\S+/.test(email)) {
-      showToast('Please enter a valid email address', 'error');
+      showToast('error', 'Please enter a valid email address');
       return;
     }
     
@@ -22,7 +22,7 @@ export default function ForgotPassword() {
     // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false);
-      showToast('If an account exists with this email, you will receive a reset link.', 'success');
+      showToast('success', 'If an account exists with this email, you will receive a reset link.');
       setEmail('');
     }, 1500);
   };

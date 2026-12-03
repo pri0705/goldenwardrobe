@@ -32,7 +32,7 @@ const Dashboard: React.FC = () => {
   const userName = user?.name || 'User';
 
   // Stats calculation
-  const favoriteItems = items.filter(item => item.favorite).length;
+  const favoriteItems = items.filter(item => item.isFavorite).length;
   
   // Calculate recently worn items (last 7 days)
   const sevenDaysAgo = new Date();
@@ -45,7 +45,7 @@ const Dashboard: React.FC = () => {
   const recentlyAdded = [...items].reverse().slice(0, 4);
 
   // Favorites
-  const favItems = items.filter(item => item.favorite).slice(0, 3);
+  const favItems = items.filter(item => item.isFavorite).slice(0, 3);
 
   // Latest Outfit
   const latestOutfit = outfits.length > 0 ? outfits[outfits.length - 1] : null;

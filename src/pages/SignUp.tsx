@@ -60,17 +60,17 @@ export default function SignUp() {
     setIsSubmitting(true);
     try {
       await signup(name, email, password);
-      showToast('Account created successfully!', 'success');
+      showToast('success', 'Account created successfully!');
       navigate('/dashboard');
     } catch (err: any) {
-      showToast(err.message || 'Failed to sign up', 'error');
+      showToast('error', err.message || 'Failed to sign up');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleGoogleSignIn = () => {
-    showToast('Google Sign In coming soon', 'info');
+    showToast('info', 'Google Sign In coming soon');
   };
 
   return (

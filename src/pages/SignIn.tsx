@@ -36,17 +36,17 @@ export default function SignIn() {
     setIsSubmitting(true);
     try {
       await login(email, password);
-      showToast('Successfully signed in!', 'success');
+      showToast('success', 'Successfully signed in!');
       navigate('/dashboard');
     } catch (err: any) {
-      showToast(err.message || 'Failed to sign in', 'error');
+      showToast('error', err.message || 'Failed to sign in');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleGoogleSignIn = () => {
-    showToast('Google Sign In coming soon', 'info');
+    showToast('info', 'Google Sign In coming soon');
   };
 
   return (

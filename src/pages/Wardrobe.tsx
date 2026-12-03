@@ -2,15 +2,23 @@ import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Plus, Heart, MoreVertical, ShoppingBag, Shirt } from 'lucide-react';
 import { useWardrobe } from '../context/WardrobeContext';
-import { ClothingItem, ClothingCategory } from '../types';
+import { ClothingCategory } from '../types';
 import AddClothingModal from '../components/AddClothingModal';
 import styles from './Wardrobe.module.css';
 
-const categories = ['All', 'Tops', 'Bottoms', 'Dresses', 'Shoes', 'Accessories', 'Outerwear'];
+const categories: Array<{ value: 'all' | ClothingCategory; label: string }> = [
+  { value: 'all', label: 'All' },
+  { value: 'tops', label: 'Tops' },
+  { value: 'bottoms', label: 'Bottoms' },
+  { value: 'dresses', label: 'Dresses' },
+  { value: 'shoes', label: 'Shoes' },
+  { value: 'accessories', label: 'Accessories' },
+  { value: 'outerwear', label: 'Outerwear' },
+];
 
 export default function Wardrobe() {
-  const { items, toggleFavoriteItem, deleteItem } = useWardrobe();
-  const [activeCategory, setActiveCategory] = useState('All');
+  const { items, toggleFavoriteItem, removeItem } = useWardrobe();
+  const [activeCategory, setActiveCategory] = useState<'all' | ClothingCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('Recently Added');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -18,22 +26,25 @@ export default function Wardrobe() {
 
   const filteredItems = useMemo(() => {
     return items.filter((item) => {
-      const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
+      const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
       const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     }).sort((a, b) => {
       if (sortBy === 'Recently Added') {
-        return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+        return new Date(b.dateAdded || 0).getTime() - new Date(a.dateAdded || 0).getTime();
       }
       if (sortBy === 'Favorites') {
         return (b.isFavorite ? 1 : 0) - (a.isFavorite ? 1 : 0);
+      }
+      if (sortBy === 'Most Used') {
+        return b.timesWorn - a.timesWorn;
       }
       return 0;
     });
   }, [items, activeCategory, searchQuery, sortBy]);
 
   const handleDelete = (id: string) => {
-    deleteItem(id);
+    removeItem(id);
     setOpenMenuId(null);
   };
 
@@ -62,11 +73,11 @@ export default function Wardrobe() {
         <div className={styles.filters}>
           {categories.map((cat) => (
             <button
-              key={cat}
-              className={`${styles.filterPill} ${activeCategory === cat ? styles.active : ''}`}
-              onClick={() => setActiveCategory(cat)}
+              key={cat.value}
+              className={`${styles.filterPill} ${activeCategory === cat.value ? styles.active : ''}`}
+              onClick={() => setActiveCategory(cat.value)}
             >
-              {cat}
+              {cat.label}
             </button>
           ))}
         </div>

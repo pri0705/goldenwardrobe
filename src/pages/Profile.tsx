@@ -59,9 +59,9 @@ export default function Profile() {
     e.preventDefault();
     try {
       await updateProfile({ name: fullName });
-      showToast('Profile updated successfully', 'success');
+      showToast('success', 'Profile updated successfully');
     } catch (error) {
-      showToast('Failed to update profile', 'error');
+      showToast('error', 'Failed to update profile');
     }
   };
 
@@ -69,19 +69,19 @@ export default function Profile() {
     try {
       // Simulate save
       await new Promise(resolve => setTimeout(resolve, 500));
-      showToast('Preferences saved successfully', 'success');
+      showToast('success', 'Preferences saved successfully');
     } catch (error) {
-      showToast('Failed to save preferences', 'error');
+      showToast('error', 'Failed to save preferences');
     }
   };
 
   const handleUpdatePassword = (e: React.FormEvent) => {
     e.preventDefault();
     if (newPassword !== confirmPassword) {
-      showToast('Passwords do not match', 'error');
+      showToast('error', 'Passwords do not match');
       return;
     }
-    showToast('Password updated successfully', 'success');
+    showToast('success', 'Password updated successfully');
     setCurrentPassword('');
     setNewPassword('');
     setConfirmPassword('');

@@ -11,21 +11,44 @@ interface AddClothingModalProps {
   onClose: () => void;
 }
 
-const CATEGORIES: ClothingCategory[] = ['Tops', 'Bottoms', 'Dresses', 'Shoes', 'Accessories', 'Outerwear'];
-const SEASONS: Season[] = ['Spring', 'Summer', 'Autumn', 'Winter', 'All Season'];
-const OCCASIONS: Occasion[] = ['Casual', 'College', 'Work', 'Date Night', 'Party', 'Traditional', 'Travel', 'Evening'];
+const CATEGORIES: Array<{ value: ClothingCategory; label: string }> = [
+  { value: 'tops', label: 'Tops' },
+  { value: 'bottoms', label: 'Bottoms' },
+  { value: 'dresses', label: 'Dresses' },
+  { value: 'shoes', label: 'Shoes' },
+  { value: 'accessories', label: 'Accessories' },
+  { value: 'outerwear', label: 'Outerwear' },
+];
+
+const SEASONS: Array<{ value: Season; label: string }> = [
+  { value: 'summer', label: 'Summer' },
+  { value: 'monsoon', label: 'Monsoon' },
+  { value: 'winter', label: 'Winter' },
+  { value: 'all', label: 'All Season' },
+];
+
+const OCCASIONS: Array<{ value: Occasion; label: string }> = [
+  { value: 'casual', label: 'Casual' },
+  { value: 'college', label: 'College' },
+  { value: 'work', label: 'Work' },
+  { value: 'date-night', label: 'Date Night' },
+  { value: 'party', label: 'Party' },
+  { value: 'traditional', label: 'Traditional' },
+  { value: 'travel', label: 'Travel' },
+  { value: 'evening', label: 'Evening' },
+];
 
 export default function AddClothingModal({ isOpen, onClose }: AddClothingModalProps) {
   const { addItem } = useWardrobe();
-  const { addToast } = useToast();
+  const { showToast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [name, setName] = useState('');
-  const [category, setCategory] = useState<ClothingCategory>('Tops');
+  const [category, setCategory] = useState<ClothingCategory>('tops');
   const [color, setColor] = useState('');
   const [selectedSeasons, setSelectedSeasons] = useState<Season[]>([]);
   const [selectedOccasions, setSelectedOccasions] = useState<Occasion[]>([]);
-  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -65,19 +88,18 @@ export default function AddClothingModal({ isOpen, onClose }: AddClothingModalPr
       name,
       category,
       color,
-      seasons: selectedSeasons,
-      occasions: selectedOccasions,
+      season: selectedSeasons,
+      occasion: selectedOccasions,
       imageUrl,
-      isFavorite: false,
     });
 
-    addToast('Added to wardrobe', 'success');
+    showToast('success', 'Added to wardrobe');
     handleClose();
   };
 
   const handleClose = () => {
     setName('');
-    setCategory('Tops');
+    setCategory('tops');
     setColor('');
     setSelectedSeasons([]);
     setSelectedOccasions([]);
@@ -159,7 +181,7 @@ export default function AddClothingModal({ isOpen, onClose }: AddClothingModalPr
                     className={styles.select}
                   >
                     {CATEGORIES.map(cat => (
-                      <option key={cat} value={cat}>{cat}</option>
+                      <option key={cat.value} value={cat.value}>{cat.label}</option>
                     ))}
                   </select>
                 </div>
@@ -188,12 +210,12 @@ export default function AddClothingModal({ isOpen, onClose }: AddClothingModalPr
                 <div className={styles.pills}>
                   {SEASONS.map(season => (
                     <button
-                      key={season}
+                      key={season.value}
                       type="button"
-                      className={`${styles.pill} ${selectedSeasons.includes(season) ? styles.pillActive : ''}`}
-                      onClick={() => toggleSeason(season)}
+                      className={`${styles.pill} ${selectedSeasons.includes(season.value) ? styles.pillActive : ''}`}
+                      onClick={() => toggleSeason(season.value)}
                     >
-                      {season}
+                      {season.label}
                     </button>
                   ))}
                 </div>
@@ -204,12 +226,12 @@ export default function AddClothingModal({ isOpen, onClose }: AddClothingModalPr
                 <div className={styles.pills}>
                   {OCCASIONS.map(occasion => (
                     <button
-                      key={occasion}
+                      key={occasion.value}
                       type="button"
-                      className={`${styles.pill} ${selectedOccasions.includes(occasion) ? styles.pillActive : ''}`}
-                      onClick={() => toggleOccasion(occasion)}
+                      className={`${styles.pill} ${selectedOccasions.includes(occasion.value) ? styles.pillActive : ''}`}
+                      onClick={() => toggleOccasion(occasion.value)}
                     >
-                      {occasion}
+                      {occasion.label}
                     </button>
                   ))}
                 </div>
