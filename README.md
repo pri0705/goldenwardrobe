@@ -128,3 +128,5 @@ src/
 Made with ♥ by Priyanshi Patel
 
 © 2026 Wardrobe AI. All rights reserved.
+
+# goldenwardrobe
